@@ -9,87 +9,20 @@ import json
 import unicodedata
 from difflib import SequenceMatcher
 
-# Конфигурационные параметры
+from index import CatalogIndex
+from marketplace_dicts import *
+
+# Конфигурация
 CATALOG_FILE = "catalog.txt"  # Файл с существующим каталогом товаров
 NEW_FILE = "new_items.txt"  # Файл с новыми товарами для проверки
 OUT_FILE = "duplicates.json"  # Файл для вывода результатов
+
 SIMILARITY_THRESHOLD = 0.7  # Порог схожести для определения дубликатов
 USE_PREPROCESSING = True  # Флаг включения предобработки текста
 
 # =============================
-# 1. СЛОВАРИ ДЛЯ НОРМАЛИЗАЦИИ
+# 1. НОРМАЛИЗАЦИЯ
 # =============================
-
-# Множество известных брендов для быстрого поиска
-BRANDS = {
-    "xiaomi", "huawei", "redmi", "irbis", "asus", "lenovo",
-    "apple", "samsung", "honor", "mijia", "mi"
-}
-
-# Словарь для приведения различных названий цветов к единому написанию
-COLOR_MAP = {
-    "black": "black", "черный": "black", "чёрный": "black", "блэк": "black",
-    "white": "white", "белый": "white", "вайт": "white",
-    "blue": "blue", "синий": "blue", "блю": "blue",
-    "red": "red", "красный": "red", "ред": "red",
-    "gray": "gray", "grey": "gray", "серый": "gray",
-    "green": "green", "зеленый": "green", "зелёный": "green",
-    "gold": "gold", "золотой": "gold", "голд": "gold",
-    "silver": "silver", "серебряный": "silver", "сильвер": "silver",
-    "pink": "pink", "розовый": "pink",
-    "purple": "purple", "фиолетовый": "purple", "пурпл": "purple", "пeрпл": "purple"
-}
-
-# Словарь категорий устройств. Приводит различные синонимы к одному написанию
-DEVICE_CATEGORIES = {
-    # Телефоны/смартфоны
-    "смартфон": "phone", "телефон": "phone", "smartphone": "phone",
-    "phone": "phone", "андроид": "phone", "android": "phone", "ios": "phone",
-
-    # Планшеты
-    "планшет": "tablet", "планшета": "tablet", "tablet": "tablet",
-    "планшетный": "tablet",
-
-    # Часы/браслеты
-    "часы": "watch", "watch": "watch", "браслет": "watch", "band": "watch",
-    "fit": "watch", "smartwatch": "watch",
-
-    # Роботы-пылесосы
-    "робот": "vacuum", "пылесос": "vacuum", "vacuum": "vacuum",
-    "cleaner": "vacuum", "уборщик": "vacuum",
-
-    # Наушники
-    "наушники": "headphones", "headphones": "headphones", "buds": "headphones",
-    "ear": "headphones", "tws": "headphones",
-
-    # Ноутбуки
-    "ноутбук": "laptop", "laptop": "laptop", "notebook": "laptop"
-}
-
-# Множество стоп-слов, которые удаляются при токенизации
-# Эти слова не несут уникальной информации о товаре
-STOP_WORDS = {
-    "новый", "new", "оригинал", "original", "официальный",
-    "версия", "version", "модель", "model", "устройство", "device",
-    "dual", "sim", "lte", "wi-fi", "bluetooth",
-    '"', "''", "емкость", "батарея", "аккумулятор",
-    "память", "оперативная", "встроенная",
-    "экран", "screen", "display", "камера", "camera", "гаджет"
-}
-
-# Список регулярных выражений для нормализации модельных названий
-# Приводит различные форматы записи моделей к единому виду
-MODEL_PATTERNS = [
-    (r'(\w+)\s*note\s*(\d+)', r'\1note\2'),  # "redmi note 12" → "redminote12"
-    (r'(\w+)\s*redmi\s*(\d+)', r'redmi\2'),  # "xiaomi redmi 12" → "redmi12"
-    (r'(\w+)\s*poco\s*(\d+)', r'poco\2'),  # "xiaomi poco 12" → "poco12"
-    (r'(\w+)\s*(\d+)\s*pro', r'\1\2pro'),  # "p60 pro" → "p60pro"
-    (r'(\w+)\s*(\d+)\s*plus', r'\1\2+'),  # "s10 plus" → "s10+"
-    (r'(\w+)\s*(\d+)\s*lite', r'\1\2lite'),  # "a20 lite" → "a20lite"
-    (r'(\w+)\s*(\d+)\s*max', r'\1\2max'),  # "note 12 max" → "note12max"
-    (r'(\w+)\s*(\d+)\s*ultra', r'\1\2ultra'),  # "s24 ultra" → "s24ultra"
-]
-
 
 def normalize_text(text):
     """
@@ -153,19 +86,23 @@ def tokenize_and_filter(text):
         text (str): Нормализованная строка из функции normalize_text()
 
     Returns:
-        list: Список отфильтрованных и нормализованных токенов
+        list: Список отфильтрованных и нормализованных токенов, тип устройства и бренд
 
     Example:
         tokenize_and_filter("смартфон xiaomi redminote12pro 8_256gb синий")
-        ['phone', 'xiaomi', 'redminote12pro', '8_256gb', 'blue']
+        ['phone', 'xiaomi', 'redminote12pro', '8_256gb', 'blue'], 'phone', 'blue'
     """
     tokens = text.split()  # Разделение строки на отдельные слова/токены
     filtered = []  # Список для хранения обработанных токенов
+    device_type = None
+    main_brand = None
 
     for token in tokens:
         # Нормализация типа устройства. Пример: "телефон" → "phone"
         if token in DEVICE_CATEGORIES:
             token = DEVICE_CATEGORIES[token]
+            if device_type is None:
+                device_type = token
             filtered.append(token)
             continue
 
@@ -184,10 +121,13 @@ def tokenize_and_filter(text):
             elif token == 'honor':  # Подбренд Huawei
                 token = 'huawei'
 
+            if main_brand is None:
+                main_brand = token
+
         # Добавление обработанного токена в результирующий список
         filtered.append(token)
 
-    return filtered
+    return filtered, device_type, main_brand
 
 
 def detect_device_category(tokens):
@@ -312,10 +252,9 @@ def token_sort_ratio(tokens1, tokens2):
 
 def token_set_ratio(tokens1, tokens2):
     """
-    Вычисляет схожесть на основе множеств токенов (Token Set Ratio).
+    Вычисляет схожесть на основе множеств токенов.
 
-    Метрика работает с множествами токенов, что делает ее устойчивой
-    к дублированию слов и фокусируется на уникальных характеристиках товара.
+    Метрика работает с множествами токенов, что делает ее устойчивой к дублированию слов.
 
     Args:
         tokens1 (list): Первый список токенов
@@ -365,9 +304,7 @@ def token_set_ratio(tokens1, tokens2):
 
 
 def partial_ratio(tokens1, tokens2):
-    """
-    Вычисляет частичную схожесть (Partial Ratio).
-
+    """.
     Метрика ищет наилучшее совпадение подстроки более короткой строки
     в более длинной строке. Полезна, когда одно описание содержит
     дополнительную информацию по сравнению с другим.
@@ -424,7 +361,7 @@ def combined_similarity(name1, name2):
     Returns:
         float: Итоговое значение схожести в диапазоне [0.0, 1.0]
 
-    Workflow:
+    Алгоритм:
         1. Нормализация и токенизация обоих названий
         2. Определение категорий устройств
         3. Применение штрафа за разные категории (если определены)
@@ -432,7 +369,7 @@ def combined_similarity(name1, name2):
         5. Линейная комбинация метрик с весами
         6. Применение штрафа и возврат результата
 
-    Weights:
+    Веса:
         - Token Set Ratio:    35% (самый важный - совпадение токенов)
         - Token Sort Ratio:   25% (учитывает порядок слов)
         - Partial Ratio:      20% (частичные совпадения)
@@ -442,16 +379,21 @@ def combined_similarity(name1, name2):
     norm1 = normalize_text(name1)
     norm2 = normalize_text(name2)
 
-    tokens1 = tokenize_and_filter(norm1)
-    tokens2 = tokenize_and_filter(norm2)
+    # Получаем кортежи (tokens, category, brand)
+    result1 = tokenize_and_filter(norm1)
+    result2 = tokenize_and_filter(norm2)
+
+    # Извлекаем токены из кортежей
+    tokens1 = result1[0]  # Первый элемент - список токенов
+    tokens2 = result2[0]
 
     # Проверка наличия токенов после фильтрации
     if not tokens1 or not tokens2:
         return 0.0
 
     # Определение категорий устройств
-    cat1 = detect_device_category(tokens1)
-    cat2 = detect_device_category(tokens2)
+    cat1 = result1[1] if len(result1) > 1 else None  # Второй элемент - категория
+    cat2 = result2[1] if len(result2) > 1 else None
 
     # Применение штрафа за разные категории
     category_penalty = 1.0
@@ -459,16 +401,9 @@ def combined_similarity(name1, name2):
         category_penalty = 0.3
 
     # Вычисление метрик схожести
-    # Token Sort Ratio - устойчивость к перестановке слов
     tsr = token_sort_ratio(tokens1, tokens2)
-
-    # Token Set Ratio - наиболее важная метрика для товаров
     tset = token_set_ratio(tokens1, tokens2)
-
-    # Jaro-Winkler - устойчивость к опечаткам
     jw = jaro_winkler_similarity(norm1, norm2)
-
-    # Partial Ratio - поиск частичных совпадений
     pr = partial_ratio(tokens1, tokens2)
 
     # Линейная комбинация метрик с весами
@@ -491,26 +426,7 @@ def combined_similarity(name1, name2):
 # =============================
 
 def read_items(path):
-    """
-    Читает файл с товарами и преобразует его в словарь.
-
-    Args:
-        path (str): Путь к файлу с товарами
-
-    Returns:
-        dict: Словарь {идентификатор: название_товара}
-
-    Raises:
-        FileNotFoundError: Если файл не существует
-        IOError: При ошибках чтения файла
-
-    File format:
-        ID1\tНазвание товара 1
-        ID2\tНазвание товара 2
-        или
-        ID1 Название товара 1
-        ID2 Название товара 2
-    """
+    """Читает файл с товарами и преобразует его в словарь."""
     res = {}
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
@@ -530,58 +446,83 @@ def read_items(path):
 
 def main():
     """
-    Основная функция программы.
+    Основная функция программы для поиска дубликатов товаров.
 
-    Выполняет полный цикл поиска дубликатов:
-    1. Загрузка данных из файлов
-    2. Попарное сравнение новых товаров с каталогом
-    3. Фильтрация результатов по порогу схожести
-    4. Сохранение результатов в JSON файл
-    5. Вывод статистики выполнения
+    Алгоритм работает в три этапа:
+    1. Загрузка и предобработка данных
+    2. Построение индекса каталога для ускорения поиска
+    3. Поиск дубликатов с использованием индекса и метрик схожести
 
     Returns:
         None
     """
-    # Загрузка данных
     catalog = read_items(CATALOG_FILE)
     new = read_items(NEW_FILE)
 
-    # Вывод информации о загруженных данных
     print(f"Поиск дубликатов с порогом {SIMILARITY_THRESHOLD}...")
     print(f"Каталог: {len(catalog)} товаров")
     print(f"Новые: {len(new)} товаров")
 
-    out = {}  # Словарь для хранения результатов
+    print("Построение индекса каталога...")
+    index = CatalogIndex()
 
-    # Основной цикл сравнения
+    # Обработка каждого товара каталога и добавление в индекс
+    for cid, cname in catalog.items():
+        # Нормализация текста
+        norm_cname = normalize_text(cname)
+
+        # Токенизация и фильтрация:
+        tokens, category, brand = tokenize_and_filter(norm_cname)
+
+        # Добавление товара в индекс для быстрого поиска
+        index.add_item(cid, cname, tokens, category, brand)
+
+    # Словарь для хранения результатов
+    out = {}
+
+    # Обработка каждого нового товара
     for nid, nname in new.items():
         matches = []
 
-        # Сравнение текущего нового товара со всем каталогом
-        for cid, cname in catalog.items():
+        norm_nname = normalize_text(nname)
+        tokens_n, category_n, brand_n = tokenize_and_filter(norm_nname)
+
+        # Если после фильтрации не осталось токенов, пропускаем товар
+        if not tokens_n:
+            out[nid] = []
+            continue
+
+        # Получаем только релевантных кандидатов для сравнения
+        candidates = index.get_candidates(tokens_n, category_n, brand_n)
+
+        # Для каждого кандидата вычисляем меру схожести
+        for cid, cname, tokens_c, category_c, brand_c in candidates:
+            if brand_n and brand_c and brand_n != brand_c:
+                continue
+
+            # Вычисление итоговой меры схожести между новым товаром и кандидатом
             s = combined_similarity(nname, cname)
 
-            # Добавление совпадения, если превышен порог
+            # Если схожесть превышает порог, добавляем кандидата в результаты
             if s >= SIMILARITY_THRESHOLD:
                 matches.append({
                     "catalog_id": cid,
-                    "similarity_score": round(s, 3)  # Округление до 3 знаков
+                    "similarity_score": round(s, 3)
                 })
 
+        # Сохранение результатов для текущего нового товара
         out[nid] = matches
 
-        # Вывод прогресса обработки
         if matches:
-            print(f"  {nid}: найдено {len(matches)} совпадений")
+            print(f"  {nid}: найдено {len(matches)} совпадений (проверено {len(candidates)} кандидатов)")
         else:
             print(f"  {nid}: совпадений не найдено")
 
-    # Сохранение результатов в JSON файл
+
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
 
     print(f"\nРезультаты сохранены в {OUT_FILE}")
-
 
 if __name__ == "__main__":
     main()
