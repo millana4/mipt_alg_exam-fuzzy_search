@@ -1,5 +1,5 @@
 """
-Модуль для нечеткого поиска и выявления дублирующихся товаров в маркетплейсе.
+Модуль для нечеткого поиска и выявления дублирующихся товаров в маркетплейсе электроники.
 Алгоритм находит потенциальные дубликаты среди новых товаров, сравнивая их
 с существующим каталогом с учетом опечаток, синонимов и различных форматов записи.
 """
@@ -13,7 +13,7 @@ from difflib import SequenceMatcher
 CATALOG_FILE = "catalog.txt"  # Файл с существующим каталогом товаров
 NEW_FILE = "new_items.txt"  # Файл с новыми товарами для проверки
 OUT_FILE = "duplicates.json"  # Файл для вывода результатов
-THRESH = 0.7  # Порог схожести для определения дубликатов
+SIMILARITY_THRESHOLD = 0.7  # Порог схожести для определения дубликатов
 USE_PREPROCESSING = True  # Флаг включения предобработки текста
 
 # =============================
@@ -26,7 +26,7 @@ BRANDS = {
     "apple", "samsung", "honor", "mijia", "mi"
 }
 
-# Словарь для приведения различных названий цветов к единому английскому формату
+# Словарь для приведения различных названий цветов к единому написанию
 COLOR_MAP = {
     "black": "black", "черный": "black", "чёрный": "black", "блэк": "black",
     "white": "white", "белый": "white", "вайт": "white",
@@ -37,11 +37,10 @@ COLOR_MAP = {
     "gold": "gold", "золотой": "gold", "голд": "gold",
     "silver": "silver", "серебряный": "silver", "сильвер": "silver",
     "pink": "pink", "розовый": "pink",
-    "purple": "purple", "фиолетовый": "purple", "пурпл": "purple"
+    "purple": "purple", "фиолетовый": "purple", "пурпл": "purple", "пeрпл": "purple"
 }
 
-# Словарь категорий устройств для определения типа товара
-# Используется для штрафования сравнений между разными типами устройств
+# Словарь категорий устройств. Приводит различные синонимы к одному написанию
 DEVICE_CATEGORIES = {
     # Телефоны/смартфоны
     "смартфон": "phone", "телефон": "phone", "smartphone": "phone",
@@ -67,40 +66,13 @@ DEVICE_CATEGORIES = {
     "ноутбук": "laptop", "laptop": "laptop", "notebook": "laptop"
 }
 
-# Словарь для нормализации типов устройств к единому формату
-# Приводит различные синонимы к стандартным категориям
-DEVICE_TYPE_MAP = {
-    # Телефоны → "phone"
-    "телефон": "phone", "смартфон": "phone", "smartphone": "phone",
-    "phone": "phone", "андроид": "phone", "android": "phone", "ios": "phone",
-
-    # Планшеты → "tablet"
-    "планшет": "tablet", "планшета": "tablet", "tablet": "tablet",
-    "планшетный": "tablet",
-
-    # Часы → "watch"
-    "часы": "watch", "watch": "watch", "браслет": "watch", "band": "watch",
-    "fit": "watch", "smartwatch": "watch",
-
-    # Роботы-пылесосы → "vacuum"
-    "робот": "vacuum", "пылесос": "vacuum", "vacuum": "vacuum",
-    "cleaner": "vacuum", "уборщик": "vacuum",
-
-    # Наушники → "headphones"
-    "наушники": "headphones", "headphones": "headphones", "buds": "headphones",
-    "ear": "headphones", "tws": "headphones",
-
-    # Ноутбуки → "laptop"
-    "ноутбук": "laptop", "laptop": "laptop", "notebook": "laptop"
-}
-
 # Множество стоп-слов, которые удаляются при токенизации
 # Эти слова не несут уникальной информации о товаре
 STOP_WORDS = {
     "новый", "new", "оригинал", "original", "официальный",
     "версия", "version", "модель", "model", "устройство", "device",
     "dual", "sim", "lte", "wi-fi", "bluetooth",
-    "дюйм", "inch", '"', "''", "емкость", "батарея", "аккумулятор",
+    '"', "''", "емкость", "батарея", "аккумулятор",
     "память", "оперативная", "встроенная",
     "экран", "screen", "display", "камера", "camera", "гаджет"
 }
@@ -123,8 +95,7 @@ def normalize_text(text):
     """
     Выполняет нормализацию текстового описания товара.
 
-    Приводит текст к единому формату: нижний регистр, удаление диакритики,
-    нормализация спецификаций (память, модели), очистка от пунктуации.
+    Приводит текст к единому формату: нижний регистр, удаление диакритики, очистка от пунктуации.
 
     Args:
         text (str): Исходное текстовое описание товара
@@ -133,13 +104,12 @@ def normalize_text(text):
         str: Нормализованная строка, готовая для дальнейшей обработки
 
     Example:
-        >>> normalize_text("Смартфон Xiaomi Redmi Note 12 Pro 8/256GB синий")
+        normalize_text("Смартфон Xiaomi Redmi Note 12 Pro 8/256GB синий")
         'смартфон xiaomi redminote12pro 8_256gb синий'
     """
     if not USE_PREPROCESSING:
         return text.lower()
 
-    # Приведение к нижнему регистру для регистронезависимого сравнения
     text = text.lower()
 
     # Нормализация Unicode: удаление диакритических знаков
@@ -186,26 +156,26 @@ def tokenize_and_filter(text):
         list: Список отфильтрованных и нормализованных токенов
 
     Example:
-        >>> tokenize_and_filter("смартфон xiaomi redminote12pro 8_256gb синий")
+        tokenize_and_filter("смартфон xiaomi redminote12pro 8_256gb синий")
         ['phone', 'xiaomi', 'redminote12pro', '8_256gb', 'blue']
     """
     tokens = text.split()  # Разделение строки на отдельные слова/токены
     filtered = []  # Список для хранения обработанных токенов
 
     for token in tokens:
-        # Нормализация типа устройства: различные синонимы → стандартные категории
-        if token in DEVICE_TYPE_MAP:
-            token = DEVICE_TYPE_MAP[token]  # Пример: "телефон" → "phone"
-            filtered.append(token)  # Сохраняем нормализованный тип
-            continue  # Переходим к следующему токену
+        # Нормализация типа устройства. Пример: "телефон" → "phone"
+        if token in DEVICE_CATEGORIES:
+            token = DEVICE_CATEGORIES[token]
+            filtered.append(token)
+            continue
 
-        # Удаление стоп-слов (общих слов, не несущих уникальной информации)
+        # Удаление стоп-слов, не несущих уникальной информации о товаре
         if token in STOP_WORDS:
-            continue  # Пропускаем этот токен
+            continue
 
-        # Нормализация цветов: русские названия → английские эквиваленты
+        # Нормализация цветов. Пример: "синий" → "blue"
         if token in COLOR_MAP:
-            token = COLOR_MAP[token]  # Пример: "синий" → "blue"
+            token = COLOR_MAP[token]
 
         # Нормализация брендов: подбренды приводятся к основным брендам
         if token in BRANDS:
@@ -235,7 +205,7 @@ def detect_device_category(tokens):
                      или None, если категория не определена
 
     Example:
-        >>> detect_device_category(['phone', 'xiaomi', 'redminote12pro'])
+        detect_device_category(['phone', 'xiaomi', 'redminote12pro'])
         'phone'
     """
     for token in tokens:
@@ -250,10 +220,7 @@ def detect_device_category(tokens):
 
 def jaro_winkler_similarity(s1, s2, p=0.1):
     """
-    Вычисляет меру схожести Jaro-Winkler между двумя строками.
-
-    Jaro-Winkler - это метрика, хорошо работающая с опечатками и
-    небольшими различиями в написании. Дает бонус за совпадение префиксов.
+    Вычисляет сходство Джаро — Винклера между двумя строками.
 
     Args:
         s1 (str): Первая строка для сравнения
@@ -262,9 +229,6 @@ def jaro_winkler_similarity(s1, s2, p=0.1):
 
     Returns:
         float: Значение схожести в диапазоне [0.0, 1.0]
-
-    Reference:
-        https://en.wikipedia.org/wiki/Jaro%E2%80%93Winkler_distance
     """
     if not s1 or not s2:
         return 0.0
@@ -305,10 +269,10 @@ def jaro_winkler_similarity(s1, s2, p=0.1):
 
     transpositions = transpositions // 2
 
-    # Вычисление меры Jaro
+    # Вычисление меры
     jaro = (matches / len(s1) + matches / len(s2) + (matches - transpositions) / matches) / 3.0
 
-    # Winkler modification: бонус за общий префикс
+    # бонус за общий префикс
     prefix = 0
     min_len = min(len(s1), len(s2))
     while prefix < min_len and s1[prefix] == s2[prefix] and prefix < 4:
@@ -320,7 +284,7 @@ def jaro_winkler_similarity(s1, s2, p=0.1):
 
 def token_sort_ratio(tokens1, tokens2):
     """
-    Вычисляет схожесть на основе сортировки токенов (Token Sort Ratio).
+    Вычисляет схожесть на основе сортировки токенов.
 
     Метрика сортирует токены в алфавитном порядке перед сравнением,
     что делает ее нечувствительной к порядку слов в описании.
@@ -333,7 +297,7 @@ def token_sort_ratio(tokens1, tokens2):
         float: Значение схожести в диапазоне [0.0, 1.0]
 
     Example:
-        >>> token_sort_ratio(['xiaomi', 'redmi', 'note12'], ['redmi', 'note12', 'xiaomi'])
+        token_sort_ratio(['xiaomi', 'redmi', 'note12'], ['redmi', 'note12', 'xiaomi'])
         1.0  # После сортировки оба списка идентичны
     """
     sorted1 = ' '.join(sorted(tokens1))  # Сортировка и объединение токенов
@@ -342,7 +306,7 @@ def token_sort_ratio(tokens1, tokens2):
     if not sorted1 or not sorted2:
         return 0.0
 
-    # Использование SequenceMatcher для сравнения отсортированных строк
+    # Сравнение отсортированных строк
     return SequenceMatcher(None, sorted1, sorted2).ratio()
 
 
@@ -352,7 +316,6 @@ def token_set_ratio(tokens1, tokens2):
 
     Метрика работает с множествами токенов, что делает ее устойчивой
     к дублированию слов и фокусируется на уникальных характеристиках товара.
-    Это наиболее важная метрика для задачи поиска дубликатов товаров.
 
     Args:
         tokens1 (list): Первый список токенов
@@ -417,7 +380,7 @@ def partial_ratio(tokens1, tokens2):
         float: Значение схожести в диапазоне [0.0, 1.0]
 
     Example:
-        >>> partial_ratio(['xiaomi', 'redmi'], ['xiaomi', 'redmi', 'note12'])
+        partial_ratio(['xiaomi', 'redmi'], ['xiaomi', 'redmi', 'note12'])
         1.0  # Первая строка полностью содержится во второй
     """
     str1 = ' '.join(tokens1)
@@ -470,12 +433,12 @@ def combined_similarity(name1, name2):
         6. Применение штрафа и возврат результата
 
     Weights:
-        - Token Set Ratio:    35% (самый важный для маркетплейса)
+        - Token Set Ratio:    35% (самый важный - совпадение токенов)
         - Token Sort Ratio:   25% (учитывает порядок слов)
         - Partial Ratio:      20% (частичные совпадения)
         - Jaro-Winkler:       20% (опечатки и небольшие различия)
     """
-    # Шаг 1: Нормализация и токенизация
+    # Нормализация и токенизация
     norm1 = normalize_text(name1)
     norm2 = normalize_text(name2)
 
@@ -486,38 +449,37 @@ def combined_similarity(name1, name2):
     if not tokens1 or not tokens2:
         return 0.0
 
-    # Шаг 2: Определение категорий устройств
+    # Определение категорий устройств
     cat1 = detect_device_category(tokens1)
     cat2 = detect_device_category(tokens2)
 
-    # Шаг 3: Применение штрафа за разные категории
-    # Штраф применяется только если ОБЕ категории определены и РАЗНЫЕ
+    # Применение штрафа за разные категории
     category_penalty = 1.0
     if cat1 and cat2 and cat1 != cat2:
-        category_penalty = 0.3  # Снижение на 70% для разных категорий
+        category_penalty = 0.3
 
-    # Шаг 4: Вычисление четырех метрик схожести
-    # 1. Token Sort Ratio - устойчивость к перестановке слов
+    # Вычисление метрик схожести
+    # Token Sort Ratio - устойчивость к перестановке слов
     tsr = token_sort_ratio(tokens1, tokens2)
 
-    # 2. Token Set Ratio - наиболее важная метрика для товаров
+    # Token Set Ratio - наиболее важная метрика для товаров
     tset = token_set_ratio(tokens1, tokens2)
 
-    # 3. Jaro-Winkler - устойчивость к опечаткам
+    # Jaro-Winkler - устойчивость к опечаткам
     jw = jaro_winkler_similarity(norm1, norm2)
 
-    # 4. Partial Ratio - поиск частичных совпадений
+    # Partial Ratio - поиск частичных совпадений
     pr = partial_ratio(tokens1, tokens2)
 
-    # Шаг 5: Линейная комбинация метрик с весами
+    # Линейная комбинация метрик с весами
     final_score = (
             0.25 * tsr +  # Порядок слов: 25%
-            0.35 * tset +  # Множества токенов: 35% (наиболее важно)
+            0.35 * tset +  # Множества токенов: 35%
             0.20 * jw +  # Опечатки: 20%
             0.20 * pr  # Частичные совпадения: 20%
     )
 
-    # Шаг 6: Применение штрафа за разные категории
+    # Применение штрафа за разные категории
     final_score = final_score * category_penalty
 
     # Ограничение значения 1.0 (на случай превышения из-за округления)
@@ -531,9 +493,6 @@ def combined_similarity(name1, name2):
 def read_items(path):
     """
     Читает файл с товарами и преобразует его в словарь.
-
-    Поддерживает два формата разделителя: табуляция или пробел.
-    Первый элемент строки - идентификатор товара, остальное - название.
 
     Args:
         path (str): Путь к файлу с товарами
@@ -588,7 +547,7 @@ def main():
     new = read_items(NEW_FILE)
 
     # Вывод информации о загруженных данных
-    print(f"Поиск дубликатов с порогом {THRESH}...")
+    print(f"Поиск дубликатов с порогом {SIMILARITY_THRESHOLD}...")
     print(f"Каталог: {len(catalog)} товаров")
     print(f"Новые: {len(new)} товаров")
 
@@ -603,7 +562,7 @@ def main():
             s = combined_similarity(nname, cname)
 
             # Добавление совпадения, если превышен порог
-            if s >= THRESH:
+            if s >= SIMILARITY_THRESHOLD:
                 matches.append({
                     "catalog_id": cid,
                     "similarity_score": round(s, 3)  # Округление до 3 знаков
@@ -625,8 +584,4 @@ def main():
 
 
 if __name__ == "__main__":
-    """
-    Точка входа в программу.
-    Запускает основную функцию при прямом выполнении скрипта.
-    """
     main()
