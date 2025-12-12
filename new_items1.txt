@@ -1,0 +1,250 @@
+2001	Xiaomi Redmi Note 12 Pro 8/256 Синий
+2002	Huawei P60 Pro 12/512 Black
+2003	Планшет IRBIS TX97 10.1 дюйм 4/64 ГБ
+2004	Смартфон Xiaomi Redmi 13C 4/128
+2005	Робот-пылесос Xiaomi S10+
+2006	Redmi Note12Pro 8GB 256GB синий цвет
+2007	HUAWEI P60Pro 12/512GB черный матовый
+2008	Irbis TX-97 планшет 10" 4Гб/64Гб
+2009	Xiaomi Vacuum S10+ робот пылесос
+2010	Часы Huawei GT 4 46mm
+2011	Смартфон XIAOMI redmi note 12 pro 8gb ram 256gb синий
+2012	Робот Xiaomi S10 plus
+2013	Планшетный компьютер Irbis TX97 10.1 дюймов
+2014	ASUS VivoBook15 i5 16GB 512SSD
+2015	Sony WH1000XM5 noise cancelling
+2016	Samsung A54 8/256 кремовый
+2017	Roborock S8ProUltra робот
+2018	Garmin Venu3 45mm часы
+2019	Lenovo TabM10 10.6" 4GB 128GB
+2020	HP Pavilion15 i7-16/512 черный
+2021	Xiaomi13TPro 12gb 256gb голубой
+2022	Samsung TabA9 8.7дюйм 4/64
+2023	Робот XiaomiS12
+2024	HuaweiWatchGT5 46mm
+2025	LenovoIdeaPad3 i5-8/512
+2026	SonyWH1000XM4 black
+2027	GalaxyA35 6gb128 синий
+2028	RoborockQ7MaxPlus
+2029	GarminVenu3S 41mm
+2030	LenovoTabP11 11.5"6/128
+2031	ASUS TUF A15 RTX3060 i5
+2032	JBL LivePro2 tws
+2033	RedmiNote12 4G 8/256 черный
+2034	HuaweiPura70Ultra 16/512 green
+2035	ИРБИС TZ90R 10"4/64
+2036	XiaomiRobotS10+ white
+2037	HUAWEI WatchFit3
+2038	HP250G9 Ryzen5 8gb512
+2039	SamsungGalaxyWatch6 44mm
+2040	RoborockS7MaxVUltra
+2041	IrbisTX110 планшет 10.1"6/128
+2042	Xiaomi14 12gb256 черный
+2043	AirPodsPro2 Apple
+2044	AcerAspire5 i7 16/1tb
+2045	JBLQuantum910 gaming
+2046	LenovoLegion5 RTX4060 i7
+2047	SamsungA55 8gb256 lavender
+2048	HuaweiMateX5 foldable
+2049	XiaomiWatchS3 smartwatch
+2050	HonorPad9 12.1"8/256
+2051	XiaomiRobotX10+
+2052	ASUS Zenbook14 OLED i7
+2053	SonyWF1000XM5 tws
+2054	HuaweiP60Art edition
+2055	RoborockQRevo
+2056	GarminForerunner265
+2057	HP Omen16 RTX4070 32gb
+2058	BoseQCUltra headphones
+2059	Xiaomi13Ultra 16/512
+2060	LenovoTabM11 11"8/128
+2061	SamsungZFold6
+2062	HUAWEIUltimate watch
+2063	ИрбисTZ99 10"4gb64gb
+2064	DreameL10sUltra robot
+2065	ASUS ROGStrixG16 RTX4070
+2066	JBLTourPro2
+2067	RedmiK70Pro
+2068	HuaweiEnjoy70
+2069	GarminFenix7
+2070	OnePlus12 16/512
+2071	AmazfitGTR4
+2072	SamsungTabS9FE 10.9"
+2073	DellInspiron16 i7
+2074	SonyLinkBudsS
+2075	RoborockS8MaxVUltra
+2076	Xiaomi14TPro
+2077	HuaweiNova12
+2078	HPVictus15 RTX3050
+2079	LenovoYogaSlim7
+2080	SennheiserMomentum4
+2081	Pixel9Pro Google
+2082	AppleWatch10 45mm
+2083	XiaomiPad6 11"6/128
+2084	OppoFindX7Ultra
+2085	ASUSVivoBookS15 OLED
+2086	JBLFlip6 speaker
+2087	GalaxyS24Ultra
+2088	HuaweiMatePad11.5 8/128
+2089	GarminInstinct2
+2090	RoborockQ5Pro
+2091	XiaomiMixFlip
+2092	FossilGen6
+2093	MSI Katana15 RTX4060
+2094	SonyPulse3D headset
+2095	LenovoThinkBook14 i5
+2096	HonorMagicV3
+2097	ИрбисTX100 10.1"
+2098	OnePlusNord4
+2099	ASUS ROGAlly handheld
+2100	VivoX100Pro
+2101	SoundcoreLiberty4
+2102	GalaxyBuds3Pro
+2103	EufyRoboVacX10
+2104	HuaweiPura70
+2105	TicWatchPro5
+2106	XiaomiPad6SPro 12.4"
+2107	HPSpectre x36014
+2108	PixelWatch3
+2109	LenovoLegionGo
+2110	JBLAuthentics500
+2111	RealmeGT6
+2112	OppoReno12Pro
+2113	HonorPadX9
+2114	SonyXM5Premium
+2115	RoborockSarosZ70
+2116	Xiaomi15
+2117	ASUS Zenfone11Ultra
+2118	HuaweiWatchGTRunner
+2119	GarminVivosmart5
+2120	AnkerSoundcoreSpaceQ45
+2121	GalaxyTabS10Ultra
+2122	AcerNitro16
+2123	iPadAir13 M2
+2124	OnePlusWatch2
+2125	MobvoiTicWatchE3
+2126	XiaomiRobotVacuumF25
+2127	HP Envyx360 Ryzen7
+2128	LenovoIdeaPadSlim5
+2129	SonyLinkBudsFit
+2130	Honor200Pro
+2131	XiaomiPad7
+2132	RoborockFlexiPro
+2133	ASUS TUFDashF15
+2134	JBLCharge5
+2135	GalaxyRing
+2136	HuaweiMatePadPro13.2
+2137	GarminEpixPro
+2138	BeatsStudioBuds+
+2139	Xiaomi14Ultra Titanium
+2140	LenovoYogaBook9i
+2141	OnePlus13
+2142	AmazfitBalance
+2143	SamsungTabActive5
+2144	HP OmenTranscend14
+2145	SonyWFC710N
+2146	RoborockQ10S5
+2147	XiaomiWatch2Pro
+2148	HuaweiP60Lite
+2149	ASUS ExpertBookB5
+2150	JBLHorizon3
+2151	GalaxyA56
+2152	Pixel9a
+2153	NothingEar a
+2154	LenovoTabPlus
+2155	FitbitVersa4
+2156	XiaomiSmartBand9Pro
+2157	HP PavilionPlus14
+2158	HonorMagicBookX16
+2159	RoborockS8Pro
+2160	ASUS VivoBook16X
+2161	PocoF6Pro
+2162	SonyULTWear
+2163	ИрбисTZ150
+2164	OnePlusPad2
+2165	GarminVivoactive5
+2166	SonyWFC500
+2167	Xiaomi13Lite
+2168	HuaweiNovaY91
+2169	LenovoThinkPadE14
+2170	JBLTuneFlex
+2171	GalaxyM56
+2172	AppleWatchUltra2
+2173	XiaomiWatchS4
+2174	RoborockZeoOne
+2175	HP14s Ryzen5
+2176	ASUS ROGZephyrusG14
+2177	PocoX7Pro
+2178	HuaweiEnjoy60X
+2179	BoseSportEarbuds
+2180	LenovoLegionSlim5
+2181	GalaxyTabA9+
+2182	PixelBudsPro2
+2183	HonorPadV9
+2184	XiaomiRobotVacuumG20
+2185	GarminBounce
+2186	OnePlusNordWatch2
+2187	HP EliteBook845G11
+2188	JBLLive770NC
+2189	SonyWHCH720N
+2190	HuaweiMatePadSE
+2191	RoborockQ8Max+
+2192	ASUS ZenbookS16
+2193	PocoM7Pro
+2194	SoundpeatsAir4Pro
+2195	LenovoYogaSlim7x
+2196	GalaxyWatch7
+2197	AmazfitActive2
+2198	XiaomiPad6Max
+2199	HP SpectreFold16
+2200	HonorX60
+2201	SamsungTabS9+
+2202	RoborockSaros10R
+2203	ASUS ROGStrixScar18
+2204	JBLClip5
+2205	OnePlus12R
+2206	SonyPulseExplore
+2207	AnkerSoundcoreLifeP3
+2208	LenovoThinkBook16
+2209	HuaweiPSmart2025
+2210	GarminApproachS70
+2211	FitbitCharge6
+2212	Xiaomi15Pro
+2213	HP DragonflyG4
+2214	GalaxyA26
+2215	RoborockFlexiLite
+2216	ASUS VivoBookPro16X
+2217	PocoC75
+2218	BeatsSolo4
+2219	LenovoIdeaPadGaming3
+2220	Honor90Lite
+2221	ИрбисTX120
+2222	OnePlusBudsPro3
+2223	PixelWatch3LTE
+2224	XiaomiWatchUltra
+2225	JBLAuthentics300
+2226	SonyLinkBudsOpen
+2227	XiaomiRobotVacuumP20
+2228	HP ProBook440G10
+2229	ASUS ExpertCenterE5
+2230	RoborockS7MaxUltra
+2231	GalaxyZFlip6
+2232	SennheiserAccentum
+2233	HuaweiMate70
+2234	LenovoTabK11
+2235	GarminVenuSq2
+2236	PocoF7Ultra
+2237	HP Envy16
+2238	JBLTune520BT
+2239	OnePlusPadGo
+2240	SonyWF1000XM4
+2241	XiaomiPadSE
+2242	RoborockQRevoMaxV
+2243	ASUS TUFGamingA16
+2244	BoseQC Earbuds
+2245	HuaweiWatch5
+2246	LenovoYoga9i
+2247	GalaxyTabS10+
+2248	Pixel10
+2249	AmazfitTRex3
+2250	HuaweiMatePadPro14.2

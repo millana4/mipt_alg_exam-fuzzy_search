@@ -1,0 +1,300 @@
+1001	Смартфон Xiaomi Redmi Note 12 Pro 8/256GB синий
+1002	Телефон Huawei P60 Pro 12/512GB черный
+1003	Планшет Irbis TX97 10.1" 4/64GB
+1004	Xiaomi Robot Vacuum Cleaner S10+
+1005	HUAWEI Watch GT 4 46mm
+1006	Смартфон Xiaomi Redmi Note 14 Pro 8/256GB черный
+1007	Робот-пылесос Xiaomi Robot Vacuum S10 RU
+1008	Планшет Irbis TX97 9.7" IPS 4/64 ГБ
+1009	Huawei Watch GT4 46мм стальной браслет
+1010	Телефон HUAWEI P60 Pro 8/256GB фиолетовый
+1011	Ноутбук ASUS VivoBook 15 X1504ZA i5 16/512GB
+1012	Наушники Sony WH-1000XM5 беспроводные
+1013	Смартфон Samsung Galaxy A54 8/256GB кремовый
+1014	Робот-пылесос Roborock S8 Pro Ultra
+1015	Часы Garmin Venu 3 45mm
+1016	Планшет Lenovo Tab M10 10.6" 4/128GB
+1017	HP Pavilion 15 i7 16GB 512GB SSD
+1018	Беспроводные наушники JBL Tune 130NC
+1019	Xiaomi Redmi Note 13 Pro 12/256GB графит
+1020	Huawei Mate 60 Pro 12/512GB черный
+1021	Смартфон Xiaomi 13T Pro 12/256GB альпийский голубой
+1022	Планшет Samsung Galaxy Tab A9 8.7" 4/64GB
+1023	Робот-пылесос Xiaomi S12
+1024	HUAWEI Watch GT 5 46mm
+1025	Ноутбук Lenovo IdeaPad 3 i5 8/512GB
+1026	Sony WH-1000XM4 черные
+1027	Samsung Galaxy A35 6/128GB синий
+1028	Roborock Q7 Max+
+1029	Garmin Venu 3S 41mm
+1030	Lenovo Tab P11 11.5" 6/128GB
+1031	ASUS TUF Gaming A15 RTX3060 i5 16/512GB
+1032	JBL Live Pro 2 TWS
+1033	Xiaomi Redmi Note 12 4G 8/256GB черный
+1034	Huawei Pura 70 Ultra 16/512GB зеленый
+1035	Ирбис TZ90R планшет 10" 4/64ГБ
+1036	Xiaomi Robot Vacuum S10+ белый
+1037	Huawei Watch Fit 3
+1038	HP 250 G9 Ryzen5 8/512GB
+1039	Samsung Galaxy Watch 6 44mm
+1040	Roborock S7 MaxV Ultra
+1041	Планшет Irbis TX110 10.1" 6/128GB
+1042	Xiaomi 14 12/256GB черный
+1043	Наушники Apple AirPods Pro 2
+1044	Ноутбук Acer Aspire 5 i7 16/1TB
+1045	JBL Quantum 910
+1046	Lenovo Legion 5 i7 RTX4060 16/1TB
+1047	Samsung A55 8/256GB лаванда
+1048	Huawei Mate X5
+1049	Часы Xiaomi Watch S3
+1050	Планшет Honor Pad 9 12.1" 8/256GB
+1051	Xiaomi Robot Vacuum X10+
+1052	ASUS Zenbook 14 OLED i7 16/1TB
+1053	Sony WF-1000XM5
+1054	Huawei P60 Art
+1055	Roborock Q Revo
+1056	Garmin Forerunner 265
+1057	HP Omen 16 RTX4070 i7 32/1TB
+1058	Наушники Bose QuietComfort Ultra
+1059	Xiaomi 13 Ultra 16/512GB
+1060	Lenovo Tab M11 11" 8/128GB
+1061	Samsung Galaxy Z Fold6
+1062	HUAWEI Watch Ultimate
+1063	Планшет Irbis TZ99 10" 4/64ГБ
+1064	Робот-пылесос Dreame L10s Ultra
+1065	ASUS ROG Strix G16 RTX4070
+1066	JBL Tour Pro 2
+1067	Xiaomi Redmi K70 Pro
+1068	Huawei Enjoy 70
+1069	Garmin Fenix 7
+1070	OnePlus 12 16/512GB
+1071	Часы Amazfit GTR 4
+1072	Планшет Samsung Tab S9 FE 10.9"
+1073	Ноутбук Dell Inspiron 16 i7
+1074	Sony LinkBuds S
+1075	Roborock S8 MaxV Ultra
+1076	Xiaomi 14T Pro
+1077	Huawei Nova 12
+1078	HP Victus 15 RTX3050
+1079	Lenovo Yoga Slim 7
+1080	Наушники Sennheiser Momentum 4
+1081	Google Pixel 9 Pro
+1082	Apple Watch Series 10 45mm
+1083	Планшет Xiaomi Pad 6 11" 6/128GB
+1084	Oppo Find X7 Ultra
+1085	ASUS VivoBook S15 OLED
+1086	JBL Flip 6
+1087	Samsung Galaxy S24 Ultra
+1088	Huawei MatePad 11.5" 8/128GB
+1089	Garmin Instinct 2
+1090	Roborock Q5 Pro
+1091	Xiaomi Mix Flip
+1092	Часы Fossil Gen 6
+1093	Ноутбук MSI Katana 15 RTX4060
+1094	Sony Pulse 3D
+1095	Lenovo ThinkBook 14 i5
+1096	Honor Magic V3
+1097	Планшет Irbis TX100 10.1"
+1098	OnePlus Nord 4
+1099	ASUS ROG Ally
+1100	Vivo X100 Pro
+1101	Наушники Soundcore Liberty 4
+1102	Samsung Galaxy Buds3 Pro
+1103	Робот-пылесос Eufy RoboVac X10
+1104	Huawei Pura 70
+1105	Часы TicWatch Pro 5
+1106	Xiaomi Pad 6S Pro 12.4"
+1107	HP Spectre x360 14
+1108	Google Pixel Watch 3
+1109	Lenovo Legion Go
+1110	JBL Authentics 500
+1111	Realme GT6
+1112	Oppo Reno12 Pro
+1113	Планшет Honor Pad X9
+1114	Sony XM5 Premium
+1115	Roborock Saros Z70
+1116	Xiaomi 15
+1117	ASUS Zenfone 11 Ultra
+1118	Huawei Watch GT Runner
+1119	Garmin Vivosmart 5
+1120	Наушники Anker Soundcore Space Q45
+1121	Samsung Galaxy Tab S10 Ultra
+1122	Ноутбук Acer Nitro 16
+1123	Apple iPad Air 13" M2
+1124	OnePlus Watch 2
+1125	Часы Mobvoi TicWatch E3
+1126	Xiaomi Robot Vacuum F25
+1127	HP Envy x360 Ryzen7
+1128	Lenovo IdeaPad Slim 5
+1129	Sony LinkBuds Fit
+1130	Honor 200 Pro
+1131	Планшет Xiaomi Pad 7
+1132	Roborock Flexi Pro
+1133	ASUS TUF Dash F15
+1134	JBL Charge 5
+1135	Samsung Galaxy Ring
+1136	Huawei MatePad Pro 13.2"
+1137	Garmin Epix Pro
+1138	Наушники Beats Studio Buds+
+1139	Xiaomi 14 Ultra Titanium
+1140	Lenovo Yoga Book 9i
+1141	OnePlus 13
+1142	Часы Amazfit Balance
+1143	Планшет Samsung Tab Active5
+1144	HP Omen Transcend 14
+1145	Sony WF-C710N
+1146	Roborock Q10 S5
+1147	Xiaomi Watch 2 Pro
+1148	Huawei P60 Lite
+1149	ASUS ExpertBook B5
+1150	JBL Horizon 3
+1151	Samsung Galaxy A56
+1152	Google Pixel 9a
+1153	Наушники Nothing Ear (a)
+1154	Lenovo Tab Plus
+1155	Часы Fitbit Versa 4
+1156	Xiaomi Smart Band 9 Pro
+1157	HP Pavilion Plus 14
+1158	Honor MagicBook X16
+1159	Roborock S8 Pro
+1160	ASUS VivoBook 16X
+1161	Poco F6 Pro
+1162	Sony ULT Wear
+1163	Планшет Irbis TZ150
+1164	OnePlus Pad 2
+1165	Garmin Vivoactive 5
+1166	Наушники Sony WF-C500
+1167	Xiaomi 13 Lite
+1168	Huawei Nova Y91
+1169	Lenovo ThinkPad E14
+1170	JBL Tune Flex
+1171	Samsung Galaxy M56
+1172	Apple Watch Ultra 2
+1173	Часы Xiaomi Watch S4
+1174	Roborock Zeo One
+1175	HP 14s Ryzen5
+1176	ASUS ROG Zephyrus G14
+1177	Poco X7 Pro
+1178	Huawei Enjoy 60X
+1179	Наушники Bose Sport Earbuds
+1180	Lenovo Legion Slim 5
+1181	Samsung Galaxy Tab A9+
+1182	Google Pixel Buds Pro 2
+1183	Планшет Honor Pad V9
+1184	Xiaomi Robot Vacuum G20
+1185	Часы Garmin Bounce
+1186	OnePlus Nord Watch 2
+1187	HP EliteBook 845 G11
+1188	JBL Live 770NC
+1189	Sony WH-CH720N
+1190	Huawei MatePad SE
+1191	Roborock Q8 Max+
+1192	ASUS Zenbook S16
+1193	Poco M7 Pro
+1194	Наушники Soundpeats Air4 Pro
+1195	Lenovo Yoga Slim 7x
+1196	Samsung Galaxy Watch7
+1197	Часы Amazfit Active 2
+1198	Xiaomi Pad 6 Max
+1199	HP Spectre Fold 16
+1200	Honor X60
+1201	Планшет Samsung Tab S9+
+1202	Roborock Saros 10R
+1203	ASUS ROG Strix Scar 18
+1204	JBL Clip 5
+1205	OnePlus 12R
+1206	Sony Pulse Explore
+1207	Наушники Anker Soundcore Life P3
+1208	Lenovo ThinkBook 16
+1209	Huawei P Smart 2025
+1210	Garmin Approach S70
+1211	Часы Fitbit Charge 6
+1212	Xiaomi 15 Pro
+1213	HP Dragonfly G4
+1214	Samsung Galaxy A26
+1215	Roborock Flexi Lite
+1216	ASUS VivoBook Pro 16X
+1217	Poco C75
+1218	Наушники Beats Solo 4
+1219	Lenovo IdeaPad Gaming 3
+1220	Honor 90 Lite
+1221	Планшет Irbis TX120
+1222	OnePlus Buds Pro 3
+1223	Google Pixel Watch 3 LTE
+1224	Часы Xiaomi Watch Ultra
+1225	JBL Authentics 300
+1226	Sony LinkBuds Open
+1227	Xiaomi Robot Vacuum P20
+1228	HP ProBook 440 G10
+1229	ASUS ExpertCenter E5
+1230	Roborock S7 Max Ultra
+1231	Samsung Galaxy Z Flip6
+1232	Наушники Sennheiser Accentum
+1233	Huawei Mate 70
+1234	Lenovo Tab K11
+1235	Часы Garmin Venu Sq 2
+1236	Poco F7 Ultra
+1237	HP Envy 16
+1238	JBL Tune 520BT
+1239	OnePlus Pad Go
+1240	Sony WF-1000XM4
+1241	Планшет Xiaomi Pad SE
+1242	Roborock Q Revo MaxV
+1243	ASUS TUF Gaming A16
+1244	Наушники Bose QuietComfort Earbuds
+1245	Huawei Watch 5
+1246	Lenovo Yoga 9i 2-in-1
+1247	Samsung Galaxy Tab S10+
+1248	Google Pixel 10
+1249	Часы Amazfit T-Rex 3
+1250	Xiaomi 14T
+1251	HP Omen 27k
+1252	JBL PartyBox 110
+1253	Roborock Saros Z50
+1254	ASUS ROG Phone 9
+1255	Наушники Nothing Ear
+1256	Honor Magic 7 Pro
+1257	Планшет Honor Pad 11
+1258	Lenovo Legion Pro 7i
+1259	Sony INZONE H9
+1260	OnePlus 13R
+1261	Часы Fitbit Sense 2
+1262	Xiaomi Smart Band 10
+1263	HP Pavilion Aero 13
+1264	JBL Horizon 2
+1265	Roborock Flexi Pro Ultra
+1266	ASUS Zenbook Duo
+1267	Samsung Galaxy S25
+1268	Наушники Soundcore Space One
+1269	Huawei Pura 80
+1270	Lenovo ThinkPad X1 Carbon
+1271	Планшет Samsung Tab Active Pro
+1272	Google Pixel Buds A-Series
+1273	Часы Garmin Enduro 3
+1274	Xiaomi Pad 7 Pro
+1275	HP Elite Dragonfly
+1276	OnePlus Nord 5
+1277	JBL Tune Beam
+1278	Roborock S8+
+1279	ASUS ROG Strix G18
+1280	Sony WH-ULT900N
+1281	Наушники Beats Studio Pro
+1282	Honor X7c
+1283	Lenovo Yoga Book 9i Dual
+1284	Часы Xiaomi Watch 3
+1285	Планшет Irbis TZ200
+1286	Google Pixel 9 Pro Fold
+1287	HP Spectre x360 16
+1288	JBL Live Beam 3
+1289	Samsung Galaxy Watch Ultra
+1290	Roborock Q10+
+1291	Xiaomi 15 Ultra
+1292	ASUS VivoBook 14
+1293	Наушники Sennheiser Momentum True Wireless 4
+1294	Huawei MatePad Pro 14.2"
+1295	Lenovo Legion Slim 7
+1296	OnePlus Watch 3
+1297	Часы Mobvoi TicWatch Pro 5 Enduro
+1298	JBL Charge 6
+1299	Roborock Zeo Z1
+1300	Honor MagicBook Pro 16
